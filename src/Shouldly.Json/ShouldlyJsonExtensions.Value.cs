@@ -109,7 +109,7 @@ public static partial class ShouldlyJsonExtensions
         var actualValue = result.Value;
 
         var areEqual = comparer != null
-            ? comparer.Equals(actualValue!, unexpectedValue!)
+            ? comparer.Equals(actualValue, unexpectedValue)
             : EqualityComparer<T>.Default.Equals(actualValue!, unexpectedValue!);
 
         if (areEqual)
@@ -527,7 +527,7 @@ public static partial class ShouldlyJsonExtensions
     private static bool MatchesAny<T>(T? actualValue, IReadOnlyCollection<T> values, IEqualityComparer<T>? comparer)
     {
         return values.Any(value => comparer != null
-            ? comparer.Equals(actualValue!, value!)
+            ? comparer.Equals(actualValue, value)
             : EqualityComparer<T>.Default.Equals(actualValue!, value!));
     }
 }

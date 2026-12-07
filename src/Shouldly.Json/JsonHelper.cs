@@ -120,7 +120,7 @@ internal static class JsonHelper
         JsonNode? jsonNode;
         try
         {
-            jsonNode = JsonNode.Parse(json!);
+            jsonNode = JsonNode.Parse(json);
         }
         catch (JsonException ex)
         {
