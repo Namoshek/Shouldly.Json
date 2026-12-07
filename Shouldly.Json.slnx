@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="src/Shouldly.Json/Shouldly.Json.csproj" />
+  <Project Path="tests/Shouldly.Json.Tests/Shouldly.Json.Tests.csproj" />
+</Solution>

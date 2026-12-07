@@ -83,9 +83,10 @@ jobs:
               /o:"namoshek" `
               /d:sonar.host.url="https://sonarcloud.io" `
               /d:sonar.token="${{ secrets.SONAR_TOKEN }}" `
-              /d:sonar.cs.opencover.reportsPaths=**/coverage.opencover.xml
+              /d:sonar.cs.vstest.reportsPaths=**/*.trx `
+              /d:sonar.cs.cobertura.reportsPaths=**/*.cobertura.xml
           dotnet build --configuration "Release" --no-incremental
-          dotnet test --collect:"XPlat Code Coverage;Format=opencover"
+          dotnet test --configuration "Debug" --report-trx --coverage --coverage-output-format cobertura
           .\.sonar\scanner\dotnet-sonarscanner end /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
 
       - name: Build package
