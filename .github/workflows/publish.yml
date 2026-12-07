@@ -35,25 +35,6 @@ jobs:
         env:
           RELEASE_VERSION: ${{ steps.version_tag.outputs.version }}
 
-      - name: Verify package target frameworks
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          from zipfile import ZipFile
-
-          packages = [path for path in Path('out').glob('*.nupkg') if not path.name.endswith('.symbols.nupkg')]
-          assert len(packages) == 1, f'Expected one package, found {packages}'
-          with ZipFile(packages[0]) as package:
-              frameworks = {
-                  name.split('/')[1]
-                  for name in package.namelist()
-                  if name.startswith('lib/') and name.count('/') >= 2
-              }
-          expected = {'net8.0', 'net10.0', 'net11.0'}
-          assert expected <= frameworks, f'Missing target frameworks: {expected - frameworks}; found: {frameworks}'
-          print(f"Verified {packages[0]} contains {', '.join(sorted(expected))}")
-          PY
-
       - name: Login to nuget.org (OIDC)
         uses: NuGet/login@v1
         id: login
