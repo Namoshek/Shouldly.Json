@@ -94,25 +94,14 @@ jobs:
           dotnet test --framework "${{ matrix.target-framework }}" -p:TargetFrameworks=${{ matrix.target-framework }} --collect:"XPlat Code Coverage;Format=opencover"
           .\.sonar\scanner\dotnet-sonarscanner end /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
 
+      - name: Build all target frameworks with .NET 11
+        if: matrix.operating-system == 'ubuntu-latest' && matrix.dotnet-version == '11.0.x'
+        run: dotnet build --configuration Release
+
       - name: Build package
-        if: matrix.run-sonarqube-analysis != true
+        if: matrix.run-sonarqube-analysis != true && matrix.dotnet-version != '11.0.x'
         run: dotnet build --configuration 'Release' --framework '${{ matrix.target-framework }}' -p:TargetFrameworks=${{ matrix.target-framework }}
 
       - name: Run tests
         if: matrix.run-sonarqube-analysis != true
         run: dotnet test --configuration 'Debug' --framework '${{ matrix.target-framework }}' -p:TargetFrameworks=${{ matrix.target-framework }}
-
-  build-netstandard:
-    name: Build netstandard2.0
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v6
-        with:
-          dotnet-version: '11.0.x'
-
-      - name: Build library
-        run: dotnet build src/Shouldly.Json/Shouldly.Json.csproj --configuration Release --framework netstandard2.0
