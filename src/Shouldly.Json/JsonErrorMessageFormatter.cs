@@ -79,7 +79,7 @@ internal static class JsonErrorMessageFormatter
 
         if (string.IsNullOrEmpty(differenceMessage))
         {
-            return customMessage;
+            return customMessage!;
         }
 
         return $"{customMessage}. {differenceMessage}";
@@ -130,7 +130,7 @@ internal static class JsonErrorMessageFormatter
             return message;
         }
 
-        return string.Concat(message.AsSpan(0, maxLength - 3), "...");
+        return message.Substring(0, maxLength - 3) + "...";
     }
 
     /// <summary>

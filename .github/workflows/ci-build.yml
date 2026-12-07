@@ -101,3 +101,18 @@ jobs:
       - name: Run tests
         if: matrix.run-sonarqube-analysis != true
         run: dotnet test --configuration 'Debug' --framework '${{ matrix.target-framework }}' -p:TargetFrameworks=${{ matrix.target-framework }}
+
+  build-netstandard:
+    name: Build netstandard2.0
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Build library
+        run: dotnet build src/Shouldly.Json/Shouldly.Json.csproj --configuration Release --framework netstandard2.0
