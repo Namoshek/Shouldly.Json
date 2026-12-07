@@ -832,7 +832,7 @@ public static partial class ShouldlyJsonExtensions
                 }
 
                 var areEqual = comparer != null
-                    ? comparer.Equals((T?)actualValue!, expectedValue!)
+                    ? comparer.Equals((T?)actualValue, expectedValue)
                     : EqualityComparer<T>.Default.Equals((T?)actualValue!, expectedValue);
 
                 if (!areEqual)
